@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<title>帮助与反馈 · Omni Barcode</title>
+<meta name="description" content="Omni Barcode 帮助与反馈：功能一览，登机牌、GBK 二维码、分享扩展、快捷指令与控制中心、隐私与权限等常见问题，以及联系开发者。Omni Barcode help, FAQ and feedback.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0e0d'/%3E%3Cpath d='M9 10v12M12 10v12M15.5 10v12M18 10v12M21.5 10v12M24 10v12' stroke='%237dffcc' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f4f6f5;
+    --surface: #ffffff;
+    --text: #111715;
+    --muted: #56625d;
+    --border: #dce3df;
+    --accent: #008c66;
+    --link: #00704f;
+    --accent-soft: rgba(0, 140, 102, 0.08);
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a0e0d;
+      --surface: #131a18;
+      --text: #e8eeeb;
+      --muted: #9aa8a2;
+      --border: #24302c;
+      --accent: #7dffcc;
+      --link: #7dffcc;
+      --accent-soft: rgba(125, 255, 204, 0.08);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+  [lang="en"] { line-height: 1.6; }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  }
+  a { color: var(--link); text-underline-offset: 0.18em; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  .top { border-bottom: 1px solid var(--border); background: var(--surface); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: var(--text); text-decoration: none; }
+  .brand svg { flex: none; }
+  .langs { display: flex; gap: 4px; font-size: 14px; }
+  .langs a { padding: 6px 10px; border-radius: 999px; text-decoration: none; color: var(--muted); }
+  .langs a:hover { background: var(--accent-soft); color: var(--text); }
+
+  main { padding: 8px 0 24px; }
+  section.lang { padding: 32px 0 8px; }
+  .eyebrow { margin: 0 0 6px; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-size: clamp(28px, 7vw, 36px); line-height: 1.25; letter-spacing: -0.01em; }
+  .lead { margin: 12px 0 0; font-size: 17px; }
+  .meta { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+  h2 { margin: 40px 0 10px; font-size: 22px; line-height: 1.4; }
+  h3 { margin: 28px 0 8px; font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 1.3em; }
+  li { margin: 4px 0; }
+  li::marker { color: var(--accent); }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .features li { margin: 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .features strong { display: block; margin-bottom: 2px; }
+  .features span { color: var(--muted); font-size: 15px; }
+
+  .qa { margin: 10px 0 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .qa .q { margin: 0; font-size: 1em; line-height: inherit; font-weight: 600; }
+  .qa .a { margin: 6px 0 0; }
+  .qa ul, .qa ol { margin-bottom: 0; }
+
+  .contact {
+    margin: 12px 0 0;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 14px;
+  }
+  .contact .mail { font-family: var(--mono); font-size: 17px; font-weight: 600; }
+  .contact ul { margin-bottom: 0; }
+
+  .note { color: var(--muted); font-size: 14px; }
+  .divider { display: flex; align-items: center; gap: 12px; margin: 48px 0 0; color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  footer { border-top: 1px solid var(--border); padding: 20px 0 calc(28px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 14px; }
+  footer p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Omni Barcode">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0a0e0d"/><path d="M9 10v12M12 10v12M15.5 10v12M18 10v12M21.5 10v12M24 10v12" stroke="#7dffcc" stroke-width="2"/></svg>
+      OMNI BARCODE
+    </a>
+    <nav class="langs" aria-label="语言 / Language">
+      <a href="#zh" lang="zh-Hans">简体中文</a>
+      <a href="#en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="lang" id="zh" lang="zh-Hans">
+  <p class="eyebrow">Support</p>
+  <h1>Omni Barcode 帮助与反馈</h1>
+  <p class="lead">Omni Barcode 是一款完全在 iPhone 本机运行的条码与二维码解析工具：逐字段解读登机牌，分析二维码的内部结构，打开链接前提示可疑特征。只读不生成，不联网，不收集任何数据。</p>
+  <p class="meta">系统要求：iOS 26 或更高版本的 iPhone · 界面语言：简体中文 · 免费，无广告</p>
+
+  <h2>功能一览</h2>
+  <ul class="features">
+    <li><strong>多种识别方式</strong><span>相机实时扫描；从相册、文件、PDF、Wallet 卡券（.pkpass）导入；也可以直接粘贴原始文本。</span></li>
+    <li><strong>登机牌解码</strong><span>解析 IATA BCBP（Resolution 792）登机牌条码，逐字段说明航段、航班、日期、舱位、座位、行李牌等；可一键脱敏。</span></li>
+    <li><strong>二维码结构分析</strong><span>版本、纠错等级、掩码、编码模式与数据段、ECI 与字符集，以及原始十六进制。</span></li>
+    <li><strong>内容解析</strong><span>网址（本地风险提示）、Wi-Fi、名片、日程、电话 / 短信 / 邮件、位置、GS1、EMVCo 支付码（解析字段，本 App 不付款；支付宝的商户码可以交给支付宝，在支付宝里确认后才付款）、发票二维码（只展示，不联网查验）。</span></li>
+    <li><strong>系统集成</strong><span>分享扩展、控制中心 / 锁定屏幕 / 操作按钮控件、快捷指令、Siri 与聚焦搜索。</span></li>
+    <li><strong>码制</strong><span>QR、Micro QR、Aztec、Data Matrix、PDF417、EAN / UPC、Code 128、Code 39、ITF、GS1 DataBar 等 iOS 支持的码制。</span></li>
+  </ul>
+
+  <h2>常见问题</h2>
+
+  <h3>登机牌</h3>
+  <div class="qa">
+    <h4 class="q">支持哪些登机牌？</h4>
+    <p class="a">符合 IATA BCBP 标准的登机牌条码，通常是纸质或电子登机牌上的 PDF417、Aztec 或 QR 码，支持多航段。可以用相机扫描，从截图、PDF 或 Wallet 卡券导入，也可以粘贴原始字符串。部分航司或铁路使用的私有格式不是 BCBP，会按普通文本显示。</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">航班日期的年份为什么可能不对？</h4>
+    <p class="a">BCBP 只记录“一年中的第几天”，不含年份。App 根据识别时间推断最近的合理年份（条码里有签发日期时优先参考它）；重新打开历史记录时，以当时的识别时间为准，年份不会变。</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">分享截图前怎样隐藏个人信息？</h4>
+    <p class="a">姓名加订座记录编号（PNR）就可能被别人用来登录航司网站修改行程。在登机牌页面打开“脱敏模式”（和“设置”里的“登机牌默认脱敏”是同一个开关），姓名、PNR、票号、常旅客号和行李牌号会被遮挡。</p>
+    <p class="a">但脱敏只改变登机牌页面的显示：结果页顶部的码图就是登机牌条码本身，别人扫一下就能读出全部信息；“结构”页里的原始数据也不遮挡，复制出来的仍是原值。截图时请避开码图和“结构”页。</p>
+    <p class="a">最稳妥的是用“生成分享卡”：分享卡只含航线、航班、日期和舱位，默认不显示座位，不含姓名、PNR、票号、常旅客号和条码。</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">能用来值机或验证登机牌真伪吗？</h4>
+    <p class="a">不能。Omni Barcode 只解析你已有的条码内容，不连接航司、不办理值机，也无法判断登机牌是否有效。</p>
+  </div>
+
+  <h3>GBK 二维码与中文乱码</h3>
+  <div class="qa">
+    <h4 class="q">为什么有的中文二维码在别处是乱码，在这里正常？</h4>
+    <p class="a">不少中文二维码用 GBK / GB18030 编码，却没有用 ECI 标注字符集。iOS 会把它们当成 Shift_JIS 或 Latin-1 解码，于是出现乱码。Omni Barcode 自己解析二维码的数据段，探测 GBK、GB18030、Big5 等编码，显示修正后的文本；在结果页的“结构”区可以看到每个数据段、编码探测结果和原始十六进制。</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">显示的是十六进制而不是文字？</h4>
+    <p class="a">如果码里存的是二进制数据而不是文本，App 会用十六进制显示原始字节。如果你认为它应该是文本，欢迎通过本页下方的<a href="#zh-contact">“联系开发者”</a>描述问题，帮助改进编码探测。反馈是公开的，含个人信息的码请不要附上。</p>
+  </div>
+
+  <h3>分享扩展</h3>
+  <div class="qa">
+    <h4 class="q">怎样在“照片”“文件”等 App 里使用？</h4>
+    <p class="a">选中图片、PDF、Wallet 卡券或文本，点“分享”，再点 Omni Barcode。如果列表里没有，滑到 App 图标一行的最右边点“更多”，把 Omni Barcode 加进来。一次最多分享 10 项。</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">在 Safari 里分享网页时为什么看不到 Omni Barcode？</h4>
+    <p class="a">分享扩展只接收图片、PDF、卡券和纯文本，不接收网页。要识别网页上的码，可以先截图，再从截图分享。</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">分享扩展里识别的结果会保存吗？为什么链接不能直接打开？</h4>
+    <p class="a">结果会和在 App 里一样存入本机的历史记录（不会上传）。系统不允许分享扩展跳转到其他 App，所以网址、电话等操作会改为复制，可以粘贴到其他 App 中打开；加入 Wi-Fi 请在 App 里操作，分享扩展里可以复制密码。</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">提示“文件太大”或只识别了前几页？</h4>
+    <p class="a">分享扩展的内存有限，最多读取 20 MB 的文件、识别 PDF 的前 10 页。更大的文件请在 App 里用“导入 &gt; 从文件导入”，上限 100 MB、PDF 前 20 页。</p>
+  </div>
+
+  <h3>快捷指令与控制中心</h3>
+  <div class="qa">
+    <h4 class="q">有哪些快捷指令？</h4>
+    <p class="a">安装后不用设置，就能在“快捷指令”App、聚焦搜索和 Siri 中使用：</p>
+    <ul>
+      <li><strong>扫码</strong>：打开扫码页。例如对 Siri 说“用 Omni Barcode 扫码”。默认会同时开启“扫完即开”（见下方<a href="#zh-link-risk">“链接风险提示可靠吗？”</a>），可以在“设置 &gt; 扫码”里关闭。</li>
+      <li><strong>解析登机牌</strong>：输入登机牌原始文本或文件，返回每个航段的航班、起降城市、日期、舱位和座位摘要，不含姓名、订座号、票号等敏感字段。</li>
+      <li><strong>识别文件中的码</strong>：返回文件里每个码的文本。</li>
+    </ul>
+    <p class="a">这些动作都在本机运行。“解析登机牌”和“识别文件中的码”在后台完成，结果只交给快捷指令，不写入历史；“扫码”会打开 App，扫到的码和平时一样存入历史。</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">怎样添加到控制中心、锁定屏幕或操作按钮？</h4>
+    <ul>
+      <li><strong>控制中心</strong>：打开控制中心，轻点左上角的“+”，再轻点“添加控制”，搜索 Omni Barcode，选择“Omni Barcode 扫码”。</li>
+      <li><strong>锁定屏幕</strong>：按住锁定屏幕，轻点“自定” &gt; “锁定屏幕”，轻点底部的控制按钮把它换成 Omni Barcode 扫码。</li>
+      <li><strong>操作按钮（支持的机型）</strong>：打开“设置” &gt; “操作按钮”，滑到“控制”，选择 Omni Barcode 扫码。</li>
+    </ul>
+    <p class="note">具体步骤可能随 iOS 版本略有不同。</p>
+  </div>
+
+  <h3>隐私与权限</h3>
+  <div class="qa">
+    <h4 class="q">Omni Barcode 会收集我的数据吗？</h4>
+    <p class="a">不会。没有账号、统计、广告或追踪，所有识别都在本机完成，App 不联网。详见<a href="../privacy/">隐私政策</a>。</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">怎样删除扫描历史？</h4>
+    <p class="a">在“历史”中向左轻扫一条记录可以删除它；在“设置 &gt; 清除全部历史”可以一次删除全部记录和收藏；删除 App 也会移除它保存的全部数据。</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">拒绝了相机权限怎么办？</h4>
+    <p class="a">相机只用于实时扫描。不授权也可以用“导入”识别图片和文件。想重新开启，可以在扫码页点“打开设置”，或前往 iOS“设置 &gt; App &gt; Omni Barcode”打开“相机”。</p>
+  </div>
+
+  <h3>其他</h3>
+  <div class="qa">
+    <h4 class="q">能生成二维码吗？</h4>
+    <p class="a">不能。Omni Barcode 有意设计成只读：只识别和分析，不生成、不修改任何条码。</p>
+  </div>
+  <div class="qa" id="zh-link-risk">
+    <h4 class="q">链接风险提示可靠吗？</h4>
+    <p class="a">提示由本地规则生成（例如仿冒域名、高风险顶级域名、追踪参数），只供参考，不代表网站一定安全或一定危险。平时链接只在你点按后打开，风险较高时会先请你确认。</p>
+    <p class="a">通过控制中心、锁定屏幕、操作按钮上的“扫码”控件，或快捷指令、Siri、聚焦搜索里的“扫码”打开扫码页时，低风险的网页、支付宝和微信链接以及支付宝收款码，会在 1 秒确认条（开启旁白时 3 秒，可以取消）之后自动打开；中高风险的网址始终会先显示结果页和风险提示。这个行为可以在“设置 &gt; 扫码”里关闭。</p>
+  </div>
+
+  <h2 id="zh-contact">联系开发者</h2>
+  <div class="contact">
+    <p>遇到问题或有建议，欢迎告诉我们。</p>
+    <p>反馈会公开显示在 github.com 上，任何人都能看到；提交前需要登录该网站的账号。请不要附带任何个人信息。</p>
+    <p class="mail"><a href="https://github.com/ShionjiArt/omni-barcode/issues/new/choose">发送反馈 ↗</a></p>
+    <p>为了更快定位问题，请尽量写上：</p>
+    <ul>
+      <li>iPhone 机型和 iOS 版本；</li>
+      <li>App 版本（见“设置 &gt; 关于 &gt; 版本”）；</li>
+      <li>操作步骤和看到的结果。截图很有帮助，但请先确认里面没有个人信息。</li>
+    </ul>
+    <p class="note">请不要附上带有真实姓名、订座记录编号或票号的登机牌。脱敏模式不遮挡结果页顶部的码图和“结构”页：截图时请避开它们，或者只用文字描述问题。</p>
+  </div>
+  <p class="note">Omni Barcode 与 IATA 及任何航空公司均无关联。</p>
+</section>
+
+<div class="divider" aria-hidden="true">ENGLISH</div>
+
+<section class="lang" id="en" lang="en">
+  <p class="eyebrow">Support</p>
+  <h1>Omni Barcode Help &amp; Feedback</h1>
+  <p class="lead">Omni Barcode is a barcode and QR code reader that runs entirely on your iPhone. It explains boarding passes field by field, shows how a QR code is built, and flags suspicious link features before you open them. It only reads codes and never creates them, never connects to the internet, and collects no data.</p>
+  <p class="meta">Requires an iPhone with iOS 26 or later · Interface: Simplified Chinese · Free, no ads</p>
+
+  <h2>Features at a glance</h2>
+  <ul class="features">
+    <li><strong>Many ways to read codes</strong><span>Live camera scanning; import from Photos, Files, PDFs and Wallet passes (.pkpass); or paste raw text.</span></li>
+    <li><strong>Boarding passes</strong><span>Decodes IATA BCBP (Resolution 792) boarding-pass barcodes field by field: legs, flight, date, cabin, seat, bag tags and more, with one-tap masking.</span></li>
+    <li><strong>QR structure</strong><span>Version, error-correction level, mask, encoding modes and segments, ECI and character set, plus the raw bytes in hex.</span></li>
+    <li><strong>Content</strong><span>Links (on-device risk hints), Wi-Fi, contact cards, events, phone / SMS / email, locations, GS1, EMVCo payment codes (fields are decoded, but this app never pays; an Alipay merchant code can be handed to Alipay, and nothing is paid until you confirm in Alipay) and invoice QR codes (display only, no online check).</span></li>
+    <li><strong>System integration</strong><span>Share extension, Control Center / Lock Screen / Action button control, Shortcuts, Siri and Spotlight.</span></li>
+    <li><strong>Symbologies</strong><span>QR, Micro QR, Aztec, Data Matrix, PDF417, EAN / UPC, Code 128, Code 39, ITF, GS1 DataBar and the other symbologies iOS supports.</span></li>
+  </ul>
+
+  <h2>FAQ</h2>
+
+  <h3>Boarding passes</h3>
+  <div class="qa">
+    <h4 class="q">Which boarding passes are supported?</h4>
+    <p class="a">Boarding-pass barcodes that follow the IATA BCBP standard, usually the PDF417, Aztec or QR code on a paper or mobile boarding pass, including multi-leg passes. Scan them with the camera, import a screenshot, PDF or Wallet pass, or paste the raw string. Some airlines and railways use their own formats that are not BCBP; those are shown as plain text.</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">Why might the year of a flight date be wrong?</h4>
+    <p class="a">BCBP stores only the day of the year, not the year. The app infers the nearest plausible year from the time the code was recognized (using the issue date first when the barcode includes one). When you reopen a history entry, the original recognition time is used, so the year does not change.</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">How do I hide personal details before sharing a screenshot?</h4>
+    <p class="a">A name plus booking reference (PNR) can be enough for someone to sign in to the airline’s website and change your trip. Turn on 脱敏模式 (masking) on the boarding-pass screen and the name, PNR, ticket number, frequent-flyer number and bag tag numbers are hidden. It is the same switch as 登机牌默认脱敏 (mask boarding passes by default) in Settings.</p>
+    <p class="a">Masking only changes what the boarding-pass screen shows, though. The code image at the top of the result page is the boarding-pass barcode itself, so anyone who scans it can read everything. The raw data on the 结构 (Structure) page is not masked either, and copying it still gives the original values. Keep the code image and the 结构 (Structure) page out of your screenshots.</p>
+    <p class="a">The safest option is 生成分享卡 (create share card): the card shows only the route, flight, date and cabin, hides the seat by default, and never includes the name, PNR, ticket number, frequent-flyer number or the barcode.</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">Can it check me in or verify a boarding pass?</h4>
+    <p class="a">No. Omni Barcode only decodes codes you already have. It does not contact airlines, check you in or tell whether a boarding pass is valid.</p>
+  </div>
+
+  <h3>GBK QR codes and garbled Chinese text</h3>
+  <div class="qa">
+    <h4 class="q">Why does a Chinese QR code look garbled elsewhere but correct here?</h4>
+    <p class="a">Many Chinese QR codes are encoded in GBK / GB18030 without an ECI marker for the character set, so iOS decodes them as Shift_JIS or Latin-1 and the text comes out garbled. Omni Barcode parses the QR data segments itself, detects GBK, GB18030, Big5 and other encodings, and shows the corrected text. The 结构 (Structure) section of the result page shows each segment, the detected encoding and the raw hex.</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">Why do I see hex instead of text?</h4>
+    <p class="a">If a code contains binary data rather than text, the app shows the raw bytes in hex. If you think it should be text, you are welcome to describe the problem through <a href="#en-contact">Contact the developer</a> below to help improve encoding detection. Feedback is public, so please do not attach codes that contain personal information.</p>
+  </div>
+
+  <h3>Share extension</h3>
+  <div class="qa">
+    <h4 class="q">How do I use it from Photos, Files and other apps?</h4>
+    <p class="a">Select an image, PDF, Wallet pass or text, tap Share, then tap Omni Barcode. If it is not in the list, scroll to the end of the row of app icons, tap More and add Omni Barcode. You can share up to 10 items at once.</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">Why doesn’t Omni Barcode appear when I share a web page from Safari?</h4>
+    <p class="a">The share extension accepts images, PDFs, passes and plain text, not web pages. To read a code on a web page, take a screenshot and share the screenshot.</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">Are results from the share extension saved? Why can’t links be opened there?</h4>
+    <p class="a">Results are saved to the on-device history, just like in the app (nothing is uploaded). iOS does not let share extensions switch to other apps, so actions such as opening a link or calling a number copy the value instead, and you can paste it into another app. To join a Wi-Fi network, use the app; in the share extension you can copy the password.</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">It says the file is too large, or only the first pages were read.</h4>
+    <p class="a">Share extensions have limited memory, so the extension reads files up to 20 MB and the first 10 pages of a PDF. For larger files, use 导入 &gt; 从文件导入 (Import &gt; From Files) in the app: up to 100 MB and the first 20 pages of a PDF.</p>
+  </div>
+
+  <h3>Shortcuts and Control Center</h3>
+  <div class="qa">
+    <h4 class="q">Which shortcuts are available?</h4>
+    <p class="a">They work right after installation, with no setup, in the Shortcuts app, Spotlight and Siri:</p>
+    <ul>
+      <li><strong>扫码 (Scan)</strong>: opens the scanner. For example, with Siri set to Chinese, say “用 Omni Barcode 扫码”. By default this also turns on 扫完即开 (open right after scanning; see <a href="#en-link-risk">How reliable are the link risk hints?</a> below), which you can turn off in 设置 &gt; 扫码 (Settings &gt; Scan).</li>
+      <li><strong>解析登机牌 (Decode Boarding Pass)</strong>: takes raw boarding-pass text or a file and returns a summary of each leg (flight, departure and arrival cities, date, cabin and seat) without the name, booking reference, ticket number or other sensitive fields.</li>
+      <li><strong>识别文件中的码 (Recognize Codes in File)</strong>: returns the text of every code in a file.</li>
+    </ul>
+    <p class="a">All of these actions run on the device. 解析登机牌 (Decode Boarding Pass) and 识别文件中的码 (Recognize Codes in File) run in the background and hand their results only to Shortcuts, without adding them to history. 扫码 (Scan) opens the app, and the codes you scan are saved to history as usual.</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">How do I add it to Control Center, the Lock Screen or the Action button?</h4>
+    <ul>
+      <li><strong>Control Center</strong>: open Control Center, tap + at the top left, tap Add a Control, search for Omni Barcode and choose “Omni Barcode 扫码”.</li>
+      <li><strong>Lock Screen</strong>: touch and hold the Lock Screen, tap Customize &gt; Lock Screen, then tap a control at the bottom and replace it with Omni Barcode 扫码.</li>
+      <li><strong>Action button (on supported models)</strong>: go to Settings &gt; Action Button, swipe to Controls and choose Omni Barcode 扫码.</li>
+    </ul>
+    <p class="note">The exact steps can vary slightly between iOS versions.</p>
+  </div>
+
+  <h3>Privacy and permissions</h3>
+  <div class="qa">
+    <h4 class="q">Does Omni Barcode collect my data?</h4>
+    <p class="a">No. There are no accounts, analytics, ads or tracking; everything is recognized on the device and the app makes no network requests. See the <a href="../privacy/#en">privacy policy</a> for details.</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">How do I delete my scan history?</h4>
+    <p class="a">In 历史 (History), swipe left on an entry to delete it. 设置 &gt; 清除全部历史 (Settings &gt; Clear All History) deletes all entries and favorites at once. Deleting the app also removes all data it stored.</p>
+  </div>
+  <div class="qa">
+    <h4 class="q">I denied camera access. What now?</h4>
+    <p class="a">The camera is used only for live scanning; you can still use 导入 (Import) to read images and files without it. To turn it back on, tap 打开设置 (Open Settings) on the scanner screen, or go to iOS Settings &gt; Apps &gt; Omni Barcode and turn on Camera.</p>
+  </div>
+
+  <h3>Other</h3>
+  <div class="qa">
+    <h4 class="q">Can it create QR codes?</h4>
+    <p class="a">No. Omni Barcode is read-only by design: it recognizes and analyzes codes but never creates or modifies them.</p>
+  </div>
+  <div class="qa" id="en-link-risk">
+    <h4 class="q">How reliable are the link risk hints?</h4>
+    <p class="a">They come from on-device rules (for example look-alike domains, high-risk top-level domains and tracking parameters) and are for reference only. They do not mean a site is definitely safe or definitely dangerous. Normally a link opens only when you tap it, and the app asks you to confirm first when the risk is higher.</p>
+    <p class="a">When the scanner is opened with the 扫码 (Scan) control in Control Center, on the Lock Screen or on the Action button, or with the 扫码 (Scan) action in Shortcuts, Siri or Spotlight, low-risk web links, Alipay and WeChat links, and Alipay payment-collection codes (收款码) open automatically after a 1-second confirmation bar (3 seconds when VoiceOver is on) that you can cancel. Medium- and high-risk links always show the result page and its risk warning first. You can turn this off in 设置 &gt; 扫码 (Settings &gt; Scan).</p>
+  </div>
+
+  <h2 id="en-contact">Contact the developer</h2>
+  <div class="contact">
+    <p>If you run into a problem or have a suggestion, we’d love to hear from you.</p>
+    <p>Feedback is shown publicly on github.com, where anyone can see it, and you need to sign in to an account on that site to submit it. Please do not include any personal information.</p>
+    <p class="mail"><a href="https://github.com/ShionjiArt/omni-barcode/issues/new/choose">Send feedback ↗</a></p>
+    <p>To help us find the problem quickly, please try to include:</p>
+    <ul>
+      <li>your iPhone model and iOS version;</li>
+      <li>the app version (see 设置 &gt; 关于 &gt; 版本, Settings &gt; About &gt; Version);</li>
+      <li>the steps you took and what you saw. Screenshots help a lot, but please check first that they contain no personal information.</li>
+    </ul>
+    <p class="note">Please do not attach boarding passes that show a real name, booking reference or ticket number. Masking does not cover the code image at the top of the result page or the 结构 (Structure) page: keep them out of your screenshots, or just describe the problem in words.</p>
+  </div>
+  <p class="note">Omni Barcode is not affiliated with IATA or any airline.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Omni Barcode · <a href="../privacy/">隐私政策 / Privacy Policy</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<title>隐私政策 · Omni Barcode</title>
+<meta name="description" content="Omni Barcode 隐私政策：不收集任何数据，所有识别都在 iPhone 本机完成。Omni Barcode Privacy Policy: no data collected, everything stays on your iPhone.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0e0d'/%3E%3Cpath d='M9 10v12M12 10v12M15.5 10v12M18 10v12M21.5 10v12M24 10v12' stroke='%237dffcc' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f4f6f5;
+    --surface: #ffffff;
+    --text: #111715;
+    --muted: #56625d;
+    --border: #dce3df;
+    --accent: #008c66;
+    --link: #00704f;
+    --accent-soft: rgba(0, 140, 102, 0.08);
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a0e0d;
+      --surface: #131a18;
+      --text: #e8eeeb;
+      --muted: #9aa8a2;
+      --border: #24302c;
+      --accent: #7dffcc;
+      --link: #7dffcc;
+      --accent-soft: rgba(125, 255, 204, 0.08);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+  [lang="en"] { line-height: 1.6; }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  }
+  a { color: var(--link); text-underline-offset: 0.18em; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  .top { border-bottom: 1px solid var(--border); background: var(--surface); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: var(--text); text-decoration: none; }
+  .brand svg { flex: none; }
+  .langs { display: flex; gap: 4px; font-size: 14px; }
+  .langs a { padding: 6px 10px; border-radius: 999px; text-decoration: none; color: var(--muted); }
+  .langs a:hover { background: var(--accent-soft); color: var(--text); }
+
+  main { padding: 8px 0 24px; }
+  section.lang { padding: 32px 0 8px; }
+  .eyebrow { margin: 0 0 6px; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-size: clamp(28px, 7vw, 36px); line-height: 1.25; letter-spacing: -0.01em; }
+  .meta { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+  h2 { margin: 36px 0 8px; font-size: 20px; line-height: 1.4; }
+  h2 .n { font-family: var(--mono); color: var(--accent); font-weight: 600; margin-right: 0.4em; }
+  p { margin: 8px 0; }
+  ul { margin: 8px 0; padding-left: 1.3em; }
+  li { margin: 4px 0; }
+  li::marker { color: var(--accent); }
+
+  .summary {
+    margin: 24px 0 0;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 14px;
+  }
+  .summary strong { display: block; font-size: 17px; margin-bottom: 4px; }
+  .summary ul { margin-bottom: 0; }
+
+  .perms { margin: 12px 0 0; display: grid; gap: 10px; }
+  .perm { margin: 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .perm dt { font-weight: 600; }
+  .perm dd { margin: 4px 0 0; color: var(--text); }
+
+  .mono { font-family: var(--mono); font-size: 0.92em; }
+  .divider { display: flex; align-items: center; gap: 12px; margin: 40px 0 0; color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  footer { border-top: 1px solid var(--border); padding: 20px 0 calc(28px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 14px; }
+  footer p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../support/" aria-label="Omni Barcode">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0a0e0d"/><path d="M9 10v12M12 10v12M15.5 10v12M18 10v12M21.5 10v12M24 10v12" stroke="#7dffcc" stroke-width="2"/></svg>
+      OMNI BARCODE
+    </a>
+    <nav class="langs" aria-label="语言 / Language">
+      <a href="#zh" lang="zh-Hans">简体中文</a>
+      <a href="#en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="lang" id="zh" lang="zh-Hans">
+  <p class="eyebrow">Privacy Policy</p>
+  <h1>隐私政策</h1>
+  <p class="meta">生效日期：2026 年 12 月 19 日 · 适用于 Omni Barcode 1.0 及以后版本</p>
+
+  <div class="summary">
+    <strong>一句话：Omni Barcode 不收集任何数据。</strong>
+    <ul>
+      <li>没有账号、统计分析、广告或追踪，不含任何第三方 SDK。</li>
+      <li>相机画面、图片和文件都在你的 iPhone 上识别和解析，App 不发起网络请求。</li>
+      <li>扫描历史只保存在你的设备上，可以随时清除。</li>
+    </ul>
+  </div>
+
+  <h2><span class="n">1</span>适用范围</h2>
+  <p>本政策适用于 iPhone App「Omni Barcode」，以及随它一起安装的分享扩展、控制中心 / 锁定屏幕 / 操作按钮上的“扫码”控件，和快捷指令、Siri、聚焦搜索里的 App 动作（以下统称“本 App”）。本 App 由独立开发者开发和提供（下称“我们”）。</p>
+
+  <h2><span class="n">2</span>我们不收集任何数据</h2>
+  <p>本 App 不收集、不上传、不出售，也不与任何人共享你的个人信息或使用数据：</p>
+  <ul>
+    <li>没有账号，也不需要登录；</li>
+    <li>没有统计分析、广告和追踪，不读取广告标识符，也不会跨 App 或网站追踪你；</li>
+    <li>不含任何第三方 SDK 或代码库；</li>
+    <li>我们看不到你扫描了什么，也不知道你何时使用了本 App（Apple 可能提供的汇总统计见第 8 条，对应不到具体的人）。</li>
+  </ul>
+  <p>因为我们不获取你的个人信息，所以也不存在向第三方提供或跨境传输个人信息的情况。</p>
+
+  <h2><span class="n">3</span>在设备上处理的数据</h2>
+  <p>你扫描或导入的内容（相机画面，以及你选择的图片、PDF、Wallet 卡券和文本）全部在设备上识别和解析，不会发送到任何服务器。机场、航空公司等参考资料内置在 App 里，查询时不联网。</p>
+  <p>如果你选的文件或照片还在 iCloud 里、没有下载到本机，iOS 会先把它下载下来再交给本 App；下载由 iOS 完成，本 App 自己不联网。</p>
+
+  <h2><span class="n">4</span>保存在设备上的数据</h2>
+  <ul>
+    <li><strong>扫描历史</strong>：每条记录包含码的内容（以及版本、纠错等级等结构信息）、码制、识别时间、来源（相机、相册、文件、Wallet 卡券、粘贴）和是否收藏；用相机扫描或从图片、PDF 识别的码，还会保存从画面里裁出的这个码的小图（最长边 256 像素）。登机牌的码内容里通常有姓名、订座记录编号（PNR），有时还有票号和常旅客号；“脱敏模式”只遮挡屏幕上的显示，历史里保存的仍是原始内容。</li>
+    <li><strong>存放位置</strong>：历史保存在本 App 在这台设备上的存储空间中。App 和它自己的分享扩展通过 App Group 共用这份存储，所以在分享扩展里识别的结果也会出现在历史里。历史不会同步到其他设备，不会上传，也不会被编入聚焦搜索的索引。</li>
+    <li><strong>设置</strong>：触感、外观、登机牌默认脱敏等设置同样只保存在设备上。</li>
+    <li><strong>临时文件</strong>：通过“打开方式”从其他 App 传入的文件，系统会先复制一份给本 App；读取完成后，本 App 会立即删除这份副本。</li>
+    <li><strong>快捷指令</strong>：“解析登机牌”和“识别文件中的码”在后台运行，结果只交给运行它的快捷指令，不写入历史（Siri 或聚焦搜索可能显示或读出一句概要）；“识别文件中的码”返回码的完整内容，登机牌会含姓名和订座号。“扫码”动作只是打开扫码页，扫到的码和平时一样存入历史。</li>
+    <li><strong>备份</strong>：这些数据和其他 App 的数据一样受 iOS 的设备加密保护；扫描历史的数据库还设了更严格的文件保护，设备锁定期间不能被重新打开。如果你开启了 iCloud 云备份或用电脑备份 iPhone，iOS 可能会把它们包含在设备备份里；备份按你的设置由 Apple 或你的电脑保管，我们无法访问。</li>
+  </ul>
+
+  <h2><span class="n">5</span>权限和系统功能</h2>
+  <p>本 App 只在你使用相关功能时请求权限，你可以随时在 iOS“设置”App 中更改。</p>
+  <dl class="perms">
+    <div class="perm"><dt>相机</dt><dd>仅用于实时扫描。本 App 以扫码页为首页：允许使用相机后，打开 App 就会启动相机；弹出结果页后相机最多再运行几秒，方便你返回后马上继续扫码，这期间不识别。画面只在内存中处理，不拍照、不录像、不上传；识别成功时，只把这个码区域的小图随历史记录保存在本机。不授权相机也可以用导入功能识别图片和文件。</dd></div>
+    <div class="perm"><dt>照片（选择图片）</dt><dd>通过系统照片选择器导入。本 App 只能拿到你选中的那张图片，看不到照片图库里的其他内容，因此不需要照片访问权限。</dd></div>
+    <div class="perm"><dt>照片（仅添加）</dt><dd>只在你分享登机牌分享卡并选择“存储图像”时，把这张分享卡存入相册。本 App 无法读取你的相册。分享卡只含航线、航班、日期和舱位（座位可选），不含姓名、订座记录编号、票号、常旅客号和条码。</dd></div>
+    <div class="perm"><dt>文件</dt><dd>只读取你在系统文件选择器、分享面板、“打开方式”或快捷指令动作中主动提供的文件。</dd></div>
+    <div class="perm"><dt>剪贴板</dt><dd>只在你点按系统“粘贴”按钮（或自己在输入框里粘贴）时读取剪贴板里的文本。只在你点按“复制”，或在分享扩展里点按“打开”“拨打”等按钮时写入剪贴板（分享扩展不能跳转到其他 App，改为复制）。用“复制密码”按钮或长按密码复制 Wi-Fi 密码，以及用结果页右上角的“复制原始内容”复制登机牌时，只放在本机剪贴板，不经“通用剪贴板”同步到你的其他设备，2 分钟后自动清除。其他复制，包括复制登机牌的单个字段、“结构”页里的复制和选中文字后拷贝，都是普通复制。</dd></div>
+    <div class="perm"><dt>通讯录、日历</dt><dd>只在你点按“添加到通讯录”或“添加到日历”时，打开系统的新建联系人或新建日程界面，由你确认后保存。本 App 不读取你的通讯录或日历。</dd></div>
+    <div class="perm"><dt>Wi-Fi</dt><dd>只在你在 App 里点按“加入网络”时，把这个 Wi-Fi 码里的网络名称和密码（企业网络还有用户名）交给 iOS，由系统确认后加入；加入后 iOS 会记住这个网络，可以在“设置 &gt; 无线局域网”里忽略它。分享扩展里不能加入网络，只能复制密码。</dd></div>
+    <div class="perm"><dt>分享</dt><dd>只在你点按“分享”时，通过系统分享面板把这段内容（网址、文本或登机牌分享卡）交给你选中的 App 或联系人。登机牌不提供“分享原始内容”，只能分享不含个人信息的分享卡。分享网址时，iOS 分享面板可能会自行加载网页的标题和图标作为预览。</dd></div>
+  </dl>
+
+  <h2><span class="n">6</span>网络和外部链接</h2>
+  <p>本 App 不发起任何网络请求。码里的网址、电话号码、邮箱地址、地图位置和其他 App 的链接，只有在你点按后才交给系统，由默认浏览器、电话、信息、邮件、地图或对应的 App 打开；风险较高的链接会先请你确认。点按“在支付宝中打开”或“用支付宝打开”时，本 App 会把码的完整内容交给支付宝的扫一扫处理；微信专用的码只会打开微信的扫一扫，不传递码的内容。</p>
+  <p>唯一的例外是“扫完即开”（默认开启）：通过控制中心、锁定屏幕、操作按钮上的“扫码”控件，或快捷指令、Siri、聚焦搜索里的“扫码”打开扫码页时，扫到低风险的网页、支付宝或微信的官方链接，或者支付宝的收款码，会先显示 1 秒的确认条（开启旁白时为 3 秒，可以取消），然后自动交给浏览器、支付宝或微信打开；收款码要在支付宝里核对并确认后才会付款。电话、短信、邮件、地图、其他 App 的链接、微信专用的码，以及中高风险、国际化域名或 IP 地址形式的网址，仍然只在你点按后打开。可以在“设置 &gt; 扫码”里关闭“控制中心扫码后直接打开”。</p>
+  <p>链接打开之后的处理，适用相应网站或服务自己的隐私政策。打开网址前显示的风险提示由本地规则生成，不会联网查询。本隐私政策和“帮助与反馈”都内置在 App 里，在 App 里查看时不联网。</p>
+  <p>本页面和<a href="../support/">“帮助与反馈”页面</a>是托管在 GitHub Pages 上的静态网页，不使用 Cookie、统计代码或第三方脚本；GitHub 可能按其自身政策记录常规的访问日志（例如 IP 地址）。</p>
+
+  <h2><span class="n">7</span>删除数据</h2>
+  <ul>
+    <li><strong>删除单条记录</strong>：在“历史”中向左轻扫这条记录，点“删除”。</li>
+    <li><strong>删除全部历史</strong>：打开“设置 &gt; 清除全部历史”（收藏也会一起删除）。</li>
+    <li><strong>删除 App</strong>：删除本 App 会同时移除它在这台设备上保存的全部数据，包括与分享扩展共用的数据。你通过系统界面存进通讯录、日历或相册的内容，以及加入过的 Wi-Fi 网络，由那些 App 和 iOS 保管，不会随之删除。已经存在于 iCloud 或电脑备份里的副本，按你的备份设置保留。</li>
+  </ul>
+  <p>因为我们不持有你的任何数据，所以也无需替你查询、导出或删除。</p>
+
+  <h2><span class="n">8</span>Apple 提供的服务</h2>
+  <p>本 App 通过 App Store 分发，下载和更新由 Apple 按其隐私政策处理。如果你在 iOS“设置 &gt; 隐私与安全性 &gt; 分析与改进”中开启了“与 App 开发者共享”，Apple 可能会向我们提供崩溃报告、诊断信息和汇总的使用统计（例如安装量、使用次数），这些信息不能识别你本人。这项功能由 Apple 管理，可以随时关闭；本 App 自身不收集这些信息。通过 Siri 使用本 App 的动作时，你的语音请求由 Apple 按其隐私政策处理。</p>
+
+  <h2><span class="n">9</span>儿童</h2>
+  <p>本 App 不收集任何人的个人信息，包括儿童；不含广告、社交功能或用户生成内容。</p>
+
+  <h2><span class="n">10</span>政策变更</h2>
+  <p>本政策如有变更，会随新版本 App 一起更新，并修改上方的生效日期。如果将来加入任何会收集数据或联网的功能，我们会先更新本政策和 App Store 上的隐私信息，并在 App 内说明。</p>
+
+  <h2><span class="n">11</span>联系我们</h2>
+  <p>关于本政策或你的隐私，如有疑问，请通过 <a href="https://github.com/ShionjiArt/omni-barcode/issues">GitHub Issues</a> 联系我们。这个反馈渠道是公开的：提交的内容所有人都能看到，由它所在的网站按自己的隐私政策处理，请不要在其中填写任何个人信息。</p>
+</section>
+
+<div class="divider" aria-hidden="true">ENGLISH</div>
+
+<section class="lang" id="en" lang="en">
+  <p class="eyebrow">Privacy Policy</p>
+  <h1>Privacy Policy</h1>
+  <p class="meta">Effective date: December 19, 2026 · Applies to Omni Barcode 1.0 and later</p>
+
+  <div class="summary">
+    <strong>In short: Omni Barcode does not collect any data.</strong>
+    <ul>
+      <li>No accounts, analytics, ads or tracking, and no third-party SDKs.</li>
+      <li>Camera frames, images and files are recognized and decoded on your iPhone. The app makes no network requests.</li>
+      <li>Your scan history stays on your device, and you can clear it at any time.</li>
+    </ul>
+  </div>
+
+  <h2><span class="n">1</span>Scope</h2>
+  <p>This policy covers the iPhone app “Omni Barcode” and what is installed with it: the Share extension, the “扫码” (Scan) control for Control Center, the Lock Screen and the Action button, and the app’s actions in Shortcuts, Siri and Spotlight (together, “the app”). The app is developed and provided by an independent developer (“we”).</p>
+
+  <h2><span class="n">2</span>We do not collect any data</h2>
+  <p>The app does not collect, upload or sell your personal information or usage data, and does not share it with anyone:</p>
+  <ul>
+    <li>no accounts and no sign-in;</li>
+    <li>no analytics, advertising or tracking; the app does not access the advertising identifier and does not track you across apps or websites;</li>
+    <li>no third-party SDKs or libraries;</li>
+    <li>we cannot see what you scan or when you use the app (for the aggregate statistics Apple may provide, see section 8; they cannot be traced back to any individual).</li>
+  </ul>
+  <p>Because we do not receive any personal information, none is disclosed to third parties or transferred across borders.</p>
+
+  <h2><span class="n">3</span>Data processed on your device</h2>
+  <p>Everything you scan or import (camera frames, and the images, PDFs, Wallet passes and text you choose) is recognized and decoded on your device and is never sent to any server. Reference data such as airports and airlines is built into the app, and looking it up does not use the network.</p>
+  <p>If a file or photo you choose is still in iCloud and has not been downloaded to the device, iOS downloads it first and then hands it to the app. The download is done by iOS; the app itself does not connect to the network.</p>
+
+  <h2><span class="n">4</span>Data stored on your device</h2>
+  <ul>
+    <li><strong>Scan history</strong>: each entry contains the code’s content (plus structural details such as the version and error-correction level), the barcode type, the time it was recognized, the source (camera, photo library, file, Wallet pass or paste) and whether it is a favorite. For codes scanned with the camera or recognized in an image or PDF, a small image of the code cropped from the picture is also saved (at most 256 pixels on the longest side). A boarding-pass code usually contains the passenger’s name and booking reference (PNR), and sometimes the ticket number and frequent-flyer number. 脱敏模式 (masking mode) only hides these details on screen; history still stores the original content.</li>
+    <li><strong>Where it is stored</strong>: in the app’s storage on this device. The app shares this storage with its own Share extension through an App Group, so codes recognized in the Share extension also appear in your history. History is not synced to other devices, is never uploaded and is not indexed by Spotlight.</li>
+    <li><strong>Settings</strong>: settings such as haptics, appearance and default boarding-pass masking are also stored only on the device.</li>
+    <li><strong>Temporary files</strong>: when another app passes a file to Omni Barcode with “Open in”, iOS first gives the app a copy; the app deletes that copy as soon as it has been read.</li>
+    <li><strong>Shortcuts</strong>: “解析登机牌” (Decode Boarding Pass) and “识别文件中的码” (Recognize Codes in File) run in the background. Their results go only to the shortcut that runs them and are not added to history (Siri or Spotlight may show or read out a one-line summary). “识别文件中的码” (Recognize Codes in File) returns the full content of each code, which for a boarding pass includes the name and booking reference. The “扫码” (Scan) action just opens the scanner, and codes scanned there are saved to history as usual.</li>
+    <li><strong>Backups</strong>: like other app data, this data is protected by iOS device encryption; the scan-history database also uses stricter file protection, so it cannot be reopened while the device is locked. If you use iCloud Backup or back up your iPhone to a computer, iOS may include this data in those device backups, which are kept by Apple or on your computer according to your settings. We have no access to them.</li>
+  </ul>
+
+  <h2><span class="n">5</span>Permissions and system features</h2>
+  <p>The app asks for a permission only when you use the related feature. You can change permissions at any time in the iOS Settings app.</p>
+  <dl class="perms">
+    <div class="perm"><dt>Camera</dt><dd>Used only for live scanning. The scanner is the app’s home screen, so once you allow camera access, the camera starts when you open the app. After the result page appears, the camera keeps running for at most a few more seconds so that you can resume scanning as soon as you go back; nothing is recognized during that time. Frames are processed only in memory; no photos or videos are taken, and nothing is uploaded. When a code is recognized, only a small image of the code area is saved on the device with its history entry. Without camera access, you can still recognize images and files by importing them.</dd></div>
+    <div class="perm"><dt>Photos (picking images)</dt><dd>Images are imported through the system photo picker. The app receives only the image you choose and cannot see the rest of your library, so no Photos permission is needed.</dd></div>
+    <div class="perm"><dt>Photos (add only)</dt><dd>Used only when you share a boarding-pass share card and choose “Save Image”, to save that card to your photo library. The app cannot read your photo library. Share cards contain only the route, flight, date and cabin (seat optional), never the name, booking reference, ticket number, frequent-flyer number or the barcode.</dd></div>
+    <div class="perm"><dt>Files</dt><dd>The app reads only files you actively provide through the system file picker, the share sheet, “Open in” or a Shortcuts action.</dd></div>
+    <div class="perm"><dt>Clipboard</dt><dd>The app reads text from the clipboard only when you tap the system Paste button (or paste into a text field yourself). It writes to the clipboard only when you tap 复制 (Copy), or when you tap a button such as 打开 (Open) or 拨打 (Call) in the Share extension (the Share extension cannot switch to other apps, so it copies instead). When you copy a Wi-Fi password with the 复制密码 (Copy Password) button or by touching and holding the password, or copy a boarding pass with 复制原始内容 (Copy Raw Content) at the top right of the result page, the copy stays on this device’s clipboard, is not synced to your other devices through Universal Clipboard, and is cleared automatically after 2 minutes. All other copying, including copying a single boarding-pass field, copying on the 结构 (Structure) page and copying selected text, is ordinary copying.</dd></div>
+    <div class="perm"><dt>Contacts and Calendars</dt><dd>Only when you tap “添加到通讯录” (Add to Contacts) or “添加到日历” (Add to Calendar) does the app open the system new-contact or new-event screen, and nothing is saved until you confirm. The app never reads your contacts or calendars.</dd></div>
+    <div class="perm"><dt>Wi-Fi</dt><dd>Only when you tap “加入网络” (Join Network) in the app are the network name and password from that Wi-Fi code (plus the username, for enterprise networks) handed to iOS, which asks you to confirm before joining. iOS then remembers the network; you can forget it in Settings &gt; Wi-Fi. Networks cannot be joined from the Share extension; there you can only copy the password.</dd></div>
+    <div class="perm"><dt>Sharing</dt><dd>Only when you tap 分享 (Share) does the app hand that content (a web address, text or a boarding-pass share card) through the system share sheet to the app or contact you choose. Boarding passes have no 分享原始内容 (Share Raw Content) option; only the share card, which contains no personal information, can be shared. When you share a web address, the iOS share sheet may load the page’s title and icon on its own to show a preview.</dd></div>
+  </dl>
+
+  <h2><span class="n">6</span>Network and external links</h2>
+  <p>The app makes no network requests. Web addresses, phone numbers, email addresses, map locations and links to other apps in a code are handed to iOS only when you tap them, and are then opened by your default browser, Phone, Messages, Mail, Maps or the corresponding app; for higher-risk links, the app asks you to confirm first. When you tap “在支付宝中打开” (Open in Alipay) or “用支付宝打开” (Open with Alipay), the app hands the full content of the code to Alipay’s scanner; WeChat-only codes just open WeChat’s scanner, without passing on the code’s content.</p>
+  <p>The one exception is “扫完即开” (scan and open), which is on by default. When the scanner is opened from the “扫码” (Scan) control in Control Center, on the Lock Screen or on the Action button, or by the “扫码” (Scan) action in Shortcuts, Siri or Spotlight, a scanned low-risk web page, official Alipay or WeChat link, or Alipay collection code (收款码) first shows a 1-second confirmation bar (3 seconds when VoiceOver is on) that you can cancel, and is then opened automatically in your browser, Alipay or WeChat. With a collection code, nothing is paid until you check and confirm the payment in Alipay. Phone numbers, text messages, email, maps, links to other apps, WeChat-only codes, and web addresses that are medium- or high-risk, use an internationalized domain name or consist of an IP address still open only when you tap them. You can turn off “控制中心扫码后直接打开” (open directly after scanning from Control Center) in 设置 &gt; 扫码 (Settings &gt; Scan).</p>
+  <p>Once a link is opened, what happens next is governed by the privacy policy of that website or service. The risk hints shown before a web address is opened are generated by on-device rules, without any online lookup. This privacy policy and 帮助与反馈 (Help &amp; Feedback) are both built into the app, and viewing them in the app does not use the network.</p>
+  <p>This page and the <a href="../support/">Help &amp; Feedback page</a> are static pages hosted on GitHub Pages, with no cookies, analytics or third-party scripts. GitHub may keep standard access logs (such as IP addresses) under its own policy.</p>
+
+  <h2><span class="n">7</span>Deleting your data</h2>
+  <ul>
+    <li><strong>Delete one entry</strong>: in 历史 (History), swipe left on the entry and tap 删除 (Delete).</li>
+    <li><strong>Delete all history</strong>: go to 设置 &gt; 清除全部历史 (Settings &gt; Clear All History). Favorites are deleted too.</li>
+    <li><strong>Delete the app</strong>: deleting Omni Barcode removes all data it stored on this device, including the data shared with its Share extension. Anything you saved to Contacts, Calendar or Photos through the system screens, and Wi-Fi networks you joined, are kept by those apps and by iOS and are not deleted with it. Copies already in iCloud or computer backups are kept according to your backup settings.</li>
+  </ul>
+  <p>Because we hold none of your data, there is nothing for us to look up, export or delete on your behalf.</p>
+
+  <h2><span class="n">8</span>Services provided by Apple</h2>
+  <p>The app is distributed through the App Store; downloads and updates are handled by Apple under Apple’s privacy policy. If you turn on “Share With App Developers” in iOS Settings &gt; Privacy &amp; Security &gt; Analytics &amp; Improvements, Apple may provide us with crash reports, diagnostics and aggregate usage statistics (such as numbers of installations and sessions), none of which can identify you. This is managed by Apple and can be turned off at any time; the app itself does not collect this information. When you use the app’s actions through Siri, your voice requests are handled by Apple under Apple’s privacy policy.</p>
+
+  <h2><span class="n">9</span>Children</h2>
+  <p>The app does not collect personal information from anyone, including children, and contains no ads, social features or user-generated content.</p>
+
+  <h2><span class="n">10</span>Changes to this policy</h2>
+  <p>If this policy changes, it will be updated together with a new version of the app, and the effective date above will be revised. If a future version adds any feature that collects data or uses the network, we will update this policy and the App Store privacy information first, and explain the change in the app.</p>
+
+  <h2><span class="n">11</span>Contact</h2>
+  <p>If you have questions about this policy or your privacy, please contact us through <a href="https://github.com/ShionjiArt/omni-barcode/issues">GitHub Issues</a>. This feedback channel is public: anything you submit can be seen by everyone and is handled by the site that hosts it under its own privacy policy, so please do not include any personal information.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Omni Barcode · <a href="../support/">帮助与反馈 / Help &amp; Feedback</a></p>
+  </div>
+</footer>
+</body>
+</html>

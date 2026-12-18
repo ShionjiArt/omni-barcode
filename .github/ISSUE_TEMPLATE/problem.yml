@@ -1,0 +1,42 @@
+name: 问题反馈 / Problem
+description: 识别不出、显示不对、闪退等问题 / Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issue 是公开的。**请不要贴出带真实姓名、订座记录编号（PNR）、票号或常旅客号的登机牌**：先在 App 里打开脱敏模式再截图，或只描述问题。
+        Issues are public. **Do not post boarding passes that show a real name, booking reference (PNR), ticket number or frequent-flyer number.** Turn on masking first, or just describe the problem.
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 / What happened
+      description: 你做了什么、期望看到什么、实际看到什么。可以附截图。 / What you did, what you expected and what you saw. Screenshots welcome.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: iPhone 机型和 iOS 版本 / iPhone model and iOS version
+      placeholder: iPhone 17 Pro · iOS 27.2
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App 版本 / App version
+      description: 设置 > 关于 > 版本 / Settings > About > Version
+      placeholder: 1.0.0 (1)
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: 从哪里识别 / Where the code came from
+      options:
+        - 相机 / Camera
+        - 相册或文件导入 / Photos or Files import
+        - 分享扩展 / Share extension
+        - 控制中心扫完即开 / Control Center scan and open
+        - 快捷指令 / Shortcuts
+        - 其他 / Other

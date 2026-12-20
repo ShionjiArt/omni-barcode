@@ -1,11 +1,11 @@
-name: 功能建议 / Suggestion
-description: 想要的新功能或改进 / A feature or improvement you'd like
+name: 功能建议 / ご提案 / Suggestion
+description: 想要的新功能或改进 / 欲しい機能や改善点 / A feature or improvement you'd like
 labels: [enhancement]
 body:
   - type: textarea
     id: idea
     attributes:
-      label: 建议 / Suggestion
-      description: 想解决什么问题，希望怎样实现。注意 Omni Barcode 只读、不联网、不生成条码。 / What problem it solves and how you'd like it to work. Note that Omni Barcode is read-only, offline and never creates barcodes.
+      label: 建议 / ご提案 / Suggestion
+      description: 想解决什么问题，希望怎样实现。注意 Omni Barcode 只读、不生成条码，除 App Store 购买外不联网。 / 解決したい問題と、希望する動作。Omni Barcodeは読み取り専用で、バーコードの作成はできず、App Storeでの購入以外は通信しません。 / What problem it solves and how you'd like it to work. Note that Omni Barcode is read-only, never creates barcodes, and goes online only for App Store purchases.
     validations:
       required: true

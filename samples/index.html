@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<title>测试码 / テスト用コード / Sample codes · Omni Barcode</title>
+<meta name="description" content="Omni Barcode 测试码：网址、仿冒域名、Wi-Fi、GB18030 中文、EMVCo 支付码、发票二维码和登机牌样例，所有数据均为虚构。Omni Barcodeを試すためのテスト用コード（データはすべて架空）。Sample codes for trying out and reviewing Omni Barcode; all data is fictional.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0e0d'/%3E%3Cpath d='M9 10v12M12 10v12M15.5 10v12M18 10v12M21.5 10v12M24 10v12' stroke='%237dffcc' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f4f6f5;
+    --surface: #ffffff;
+    --text: #111715;
+    --muted: #56625d;
+    --border: #dce3df;
+    --accent: #008c66;
+    --link: #00704f;
+    --accent-soft: rgba(0, 140, 102, 0.08);
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    --sans-ja: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a0e0d;
+      --surface: #131a18;
+      --text: #e8eeeb;
+      --muted: #9aa8a2;
+      --border: #24302c;
+      --accent: #7dffcc;
+      --link: #7dffcc;
+      --accent-soft: rgba(125, 255, 204, 0.08);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+  [lang="ja"] { font-family: var(--sans-ja); line-break: strict; }
+  [lang="en"] { line-height: 1.6; }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  }
+  a { color: var(--link); text-underline-offset: 0.18em; }
+
+  .top { border-bottom: 1px solid var(--border); background: var(--surface); }
+  .top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 56px; padding-top: 6px; padding-bottom: 6px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: var(--text); text-decoration: none; }
+  .brand { white-space: nowrap; }
+  .brand svg { flex: none; }
+  .langs { display: flex; gap: 4px; font-size: 14px; }
+  .langs a { padding: 6px 10px; border-radius: 999px; text-decoration: none; color: var(--muted); white-space: nowrap; }
+  .langs a:hover { background: var(--accent-soft); color: var(--text); }
+  @media (max-width: 420px) {
+    .brand { gap: 8px; letter-spacing: 0.08em; }
+    .langs { font-size: 13px; }
+    .langs a { padding: 6px 6px; }
+  }
+
+  main { padding: 8px 0 24px; }
+  section.lang { padding: 32px 0 8px; }
+  .eyebrow { margin: 0 0 6px; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-size: clamp(28px, 7vw, 36px); line-height: 1.25; letter-spacing: -0.01em; }
+  .lead { margin: 12px 0 0; font-size: 17px; }
+  .meta { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+  h2 { margin: 40px 0 10px; font-size: 22px; line-height: 1.4; }
+  h2 .en, h3 .en { color: var(--muted); font-weight: 500; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 1.3em; }
+  li { margin: 4px 0; }
+  li::marker { color: var(--accent); }
+  .en-text, .ja-text { color: var(--muted); font-size: 15px; }
+  li .en-text, li .ja-text { display: block; margin-top: 2px; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .features li { margin: 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .features strong { display: block; margin-bottom: 2px; }
+  .features span { display: block; color: var(--muted); font-size: 15px; }
+  .features span + span { margin-top: 6px; }
+
+  .file { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+  .codes { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin: 12px 0 0; }
+  .code { margin: 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+  .code.wide { grid-column: 1 / -1; }
+  .code .num { margin: 0; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: var(--accent); }
+  .code h3 { margin: 2px 0 12px; font-size: 18px; line-height: 1.4; }
+  .code h3 .en { display: block; font-size: 15px; }
+  .code .img { display: block; margin: 0 auto 12px; padding: 0; background: #ffffff; border-radius: 10px; width: 100%; max-width: 260px; }
+  .code.wide .img { max-width: 560px; }
+  .code img { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 10px; }
+  .code .see { margin: 0 0 4px; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .code p { margin: 6px 0; font-size: 15px; }
+  .code .file { margin: 10px 0 0; }
+
+  .note { color: var(--muted); font-size: 14px; }
+
+  footer { border-top: 1px solid var(--border); padding: 20px 0 calc(28px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 14px; }
+  footer p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Omni Barcode">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0a0e0d"/><path d="M9 10v12M12 10v12M15.5 10v12M18 10v12M21.5 10v12M24 10v12" stroke="#7dffcc" stroke-width="2"/></svg>
+      OMNI BARCODE
+    </a>
+    <nav class="langs" aria-label="本页 / On this page">
+      <a href="#codes">测试码 / Codes</a>
+      <a href="#downloads">下载 / Downloads</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="lang" id="top">
+  <p class="eyebrow">Samples</p>
+  <h1>Omni Barcode 测试码</h1>
+  <p class="lead">用来试用和审核 Omni Barcode 的样例码。所有数据都是虚构的：姓名、订座记录编号、票号、商户、发票都不对应任何真实的人或交易。</p>
+  <p class="lead ja-text" lang="ja">Omni Barcodeを試したり審査したりするためのテスト用コードです。データはすべて架空のもので、氏名、予約番号、航空券番号、店舗、発票は実在の人物や取引とは関係ありません。</p>
+  <p class="lead en-text" lang="en">Sample codes for trying out and reviewing Omni Barcode. All data is fictional: names, booking references, ticket numbers, merchants and invoices do not belong to any real person or transaction.</p>
+
+  <h2 id="how">怎样使用 <span class="en"><span lang="ja">使い方</span> / <span lang="en">How to use</span></span></h2>
+  <ul>
+    <li><strong>相机</strong>：在 App 里打开扫码页，对准本页上的码（用另一台设备显示本页）。第 8 个码（PDF417）在手机屏幕上可能太小，扫不出来时请用电脑屏幕显示，或打印 sample-sheet.pdf。<span class="ja-text" lang="ja">カメラ：アプリでスキャン画面を開き、別のデバイスに表示したこのページのコードに向けます。8番目のコード（PDF417）はスマートフォンの画面では小さすぎる場合があります。読み取れないときは、コンピュータの画面に表示するか、sample-sheet.pdfを印刷してください。</span><span class="en-text" lang="en">Camera: open the scanner in the app and point it at a code on this page shown on another screen. Code 8 (PDF417) may be too small on a phone screen; if it does not scan, show this page on a computer screen or print sample-sheet.pdf.</span></li>
+    <li><strong>导入</strong>：保存图片或下载下面的 PDF / 卡券，在 App 里点“导入 &gt; 从文件导入”；图片也可以用“导入 &gt; 从相册选择”。<span class="ja-text" lang="ja">読み込み：画像を保存するか、下のPDFやパスをダウンロードして、アプリで「読み込み」&gt;「ファイルから読み込む」をタップします。画像は「読み込み」&gt;「写真から選択」でも読み込めます。</span><span class="en-text" lang="en">Import: save an image, or download the PDF or pass below, then tap 导入 &gt; 从文件导入 (Import &gt; Import from Files) in the app. Images also work with 导入 &gt; 从相册选择 (Import &gt; Choose from Photos).</span></li>
+    <li><strong>扫完即开</strong>：用控制中心、锁定屏幕或操作按钮上的“扫码”控件打开扫码页，再扫第 1 个码。在 App 里直接扫码时，总是先显示结果页。<span class="ja-text" lang="ja">スキャン後すぐ開く：コントロールセンター、ロック画面、アクションボタンの「スキャン」コントロールでスキャン画面を開き、1番目のコードをスキャンします。アプリ内で直接スキャンした場合は、必ず先に結果画面が表示されます。</span><span class="en-text" lang="en">Scan &amp; open: open the scanner with the 扫码 (Scan) control in Control Center, on the Lock Screen or on the Action button, then scan code 1. Codes scanned inside the app always show the result page first.</span></li>
+  </ul>
+
+  <h2 id="downloads">下载 <span class="en"><span lang="ja">ダウンロード</span> / <span lang="en">Downloads</span></span></h2>
+  <ul class="features">
+    <li>
+      <strong><a href="sample-sheet.pdf" download>sample-sheet.pdf</a></strong>
+      <span>一页 A4，包含下面全部 8 个码。在 App 里用“导入 &gt; 从文件导入”选择它，会显示“识别到 8 个码”的列表，点任意一项查看结果。</span>
+      <span lang="ja">A4・1ページに、下の8個のコードをすべて収録しています。アプリの「読み込み」&gt;「ファイルから読み込む」で選択すると「8個のコードを検出」という一覧が表示されるので、いずれかをタップして結果を確認します。</span>
+      <span lang="en">One A4 page with all 8 codes below. Open it with 导入 &gt; 从文件导入 (Import from Files): the app lists 识别到 8 个码 (8 codes found); tap any of them to see its result.</span>
+    </li>
+    <li>
+      <strong><a href="boarding-pass.pkpass" download>boarding-pass.pkpass</a></strong>
+      <span>Wallet 卡券样例（未签名），里面是第 7 个码同一张登机牌的 PDF417。Wallet 不接受未签名的卡券：请保存到“文件”，再在 App 里用“导入 &gt; 从文件导入”打开，应显示 UA881 ORD → NRT。如果 iPhone 上的 Safari 没有把它存到“文件”，而是尝试加入 Wallet 并失败：可以在电脑上下载，放进 iCloud 云盘，再从 App 里导入；也可以改用 sample-sheet.pdf 或第 7 个码，里面是同一张登机牌。</span>
+      <span lang="ja">Walletのパスのサンプル（署名なし）で、7番目のコードと同じ搭乗券のPDF417が入っています。署名のないパスはWalletに追加できないため、「ファイル」に保存してから、アプリの「読み込み」&gt;「ファイルから読み込む」で開いてください。UA881 ORD → NRTと表示されるはずです。iPhoneのSafariが「ファイル」に保存せずにWalletへの追加を試みて失敗する場合は、コンピュータでダウンロードしてiCloud Driveに置き、アプリから読み込んでください。sample-sheet.pdfや7番目のコードにも同じ搭乗券が入っています。</span>
+      <span lang="en">Unsigned Wallet pass sample holding the same boarding pass as code 7, as PDF417. Wallet will not add an unsigned pass: save it to Files, then open it in the app with 导入 &gt; 从文件导入 (Import from Files). It should show UA881 ORD → NRT. If Safari on iPhone tries to add it to Wallet and fails instead of saving it to Files, download it on a computer and put it in iCloud Drive, then import it in the app; or use sample-sheet.pdf or code 7, which hold the same boarding pass.</span>
+    </li>
+  </ul>
+
+  <h2 id="codes">测试码 <span class="en"><span lang="ja">テスト用コード</span> / <span lang="en">Sample codes</span></span></h2>
+  <div class="codes">
+
+    <article class="code" id="link">
+      <p class="num">01 · QR</p>
+      <h3>网址（低风险）<span class="en"><span lang="ja">URL（低リスク）</span> / <span lang="en">Link, low risk</span></span></h3>
+      <div class="img"><img src="link-qr.png" width="516" height="516" alt="QR 码：Omni Barcode 帮助页网址 / QR code: Omni Barcode help page URL"></div>
+      <p class="see">应看到 / 表示される内容 / You should see</p>
+      <p>“网址 · shionjiart.github.io”和绿色的“低风险”。用“扫码”控件扫它时，先显示 1 秒可以取消的确认条，再由 Safari 打开本站的帮助页。</p>
+      <p class="ja-text" lang="ja">「URL · shionjiart.github.io」と緑色の「低リスク」。「スキャン」コントロールから読み取ると、キャンセルできる1秒間の確認バーが表示されたあと、Safariでこのサイトのヘルプページが開きます。</p>
+      <p class="en-text" lang="en">网址 · shionjiart.github.io (Link) with a green 低风险 (low risk) badge. Scanned through the Scan control, it shows a 1-second banner you can cancel, then Safari opens this site’s help page.</p>
+      <p class="file"><a href="link-qr.png" download>link-qr.png</a></p>
+    </article>
+
+    <article class="code" id="lookalike">
+      <p class="num">02 · QR</p>
+      <h3>仿冒域名 <span class="en"><span lang="ja">なりすましドメイン</span> / <span lang="en">Look-alike link</span></span></h3>
+      <div class="img"><img src="punycode-url-qr.png" width="510" height="510" alt="QR 码：仿冒 apple 的 Punycode 网址 / QR code: Punycode look-alike of apple"></div>
+      <p class="see">应看到 / 表示される内容 / You should see</p>
+      <p>红色的“高风险”：域名 xn--80ak6aa92e.example 显示为“apple.example”，全部由形似拉丁字母的西里尔字母组成；网址带 utm 跟踪参数，可以用“去除跟踪参数”去掉。这类链接从不自动打开。.example 是保留域名，点开也连不上任何网站。</p>
+      <p class="ja-text" lang="ja">赤色の「高リスク」。ドメインxn--80ak6aa92e.exampleは「apple.example」と表示されますが、すべてラテン文字によく似たキリル文字でできています。URLにはutmのトラッキングパラメータが付いていて、「トラッキングパラメータを削除」で取り除けます。この種のリンクが自動で開くことはありません。.exampleは予約済みのドメインのため、開いてもどのWebサイトにもつながりません。</p>
+      <p class="en-text" lang="en">A red 高风险 (high risk) badge: the host xn--80ak6aa92e.example displays as “apple.example” but is made entirely of Cyrillic look-alike letters; the URL carries utm tracking parameters that 去除跟踪参数 (Remove tracking parameters) strips. Such links never open automatically. .example is a reserved domain, so the link cannot reach any website.</p>
+      <p class="file"><a href="punycode-url-qr.png" download>punycode-url-qr.png</a></p>
+    </article>
+
+    <article class="code" id="wifi">
+      <p class="num">03 · QR</p>
+      <h3>Wi-Fi <span class="en"><span lang="ja">Wi-Fiネットワーク</span> / <span lang="en">Wi-Fi network</span></span></h3>
+      <div class="img"><img src="wifi-qr.png" width="516" height="516" alt="QR 码：Wi-Fi 配置 Omni Test 5G / QR code: Wi-Fi configuration Omni Test 5G"></div>
+      <p class="see">应看到 / 表示される内容 / You should see</p>
+      <p>“Wi-Fi · Omni Test 5G”，加密方式 WPA / WPA2 个人版，密码默认隐藏（点眼睛图标显示）。“加入网络”交给 iOS，由系统弹出确认；这个网络并不存在，所以连不上。</p>
+      <p class="ja-text" lang="ja">「Wi-Fi · Omni Test 5G」、暗号化方式はWPA / WPA2パーソナル。パスワードは最初は隠れていて、目のアイコンをタップすると表示されます。「接続」をタップするとiOSに渡され、システムが確認を表示します。このネットワークは実在しないため、接続はできません。</p>
+      <p class="en-text" lang="en">Wi-Fi · Omni Test 5G, WPA/WPA2 Personal, with the password hidden until you tap the eye icon. 加入网络 (Join network) hands the settings to iOS, which asks for confirmation. The network does not exist, so joining will not succeed.</p>
+      <p class="file"><a href="wifi-qr.png" download>wifi-qr.png</a></p>
+    </article>
+
+    <article class="code" id="gb18030">
+      <p class="num">04 · QR</p>
+      <h3>GB18030 中文 <span class="en"><span lang="ja">GB18030の中国語</span> / <span lang="en">GB18030 Chinese text</span></span></h3>
+      <div class="img"><img src="gb18030-qr.png" width="420" height="420" alt="QR 码：GB18030 编码的中文文本 / QR code: Chinese text in GB18030"></div>
+      <p class="see">应看到 / 表示される内容 / You should see</p>
+      <p>码里是没有 ECI 标注的 GB18030 字节，很多扫码器会显示乱码。这里应显示“你好世界中文测试：条码分析”；“结构”页可以看到数据段和编码探测结果。</p>
+      <p class="ja-text" lang="ja">ECIの指定がないGB18030のバイト列が入っていて、多くのスキャナでは文字化けします。このアプリでは「你好世界中文测试：条码分析」と表示されるはずです。「構造」タブでデータセグメントとエンコーディングの推定結果を確認できます。</p>
+      <p class="en-text" lang="en">The code holds GB18030 bytes without an ECI header, which many scanners show as garbled text. The app should show 你好世界中文测试：条码分析; the 结构 (Structure) tab shows the data segments and the encoding detection.</p>
+      <p class="file"><a href="gb18030-qr.png" download>gb18030-qr.png</a></p>
+    </article>
+
+    <article class="code" id="emvco">
+      <p class="num">05 · QR</p>
+      <h3>EMVCo 支付码 <span class="en"><span lang="ja">EMVCo決済コード</span> / <span lang="en">EMVCo merchant payment QR</span></span></h3>
+      <div class="img"><img src="emvco-qr.png" width="550" height="550" alt="QR 码：虚构商户 SAMPLE CAFE 的 EMVCo 支付码 / QR code: EMVCo payment code for fictional merchant SAMPLE CAFE"></div>
+      <p class="see">应看到 / 表示される内容 / You should see</p>
+      <p>“支付码 · SAMPLE CAFE”、示例咖啡馆、东京 · 日本、480 JPY，绿色的“CRC 校验通过”和“动态码（一次性）”，以及“仅解析展示，不会发起支付”。商户账户是虚构的支付网络 COM.EXAMPLE.PAY，没有支付宝或微信，所以没有打开或付款按钮。</p>
+      <p class="ja-text" lang="ja">「決済コード · SAMPLE CAFE」、示例咖啡馆、东京 · 日本、480 JPY、緑色の「CRC一致」と「動的コード（1回限り）」、および「解析して表示するだけで、支払いは行いません」。加盟店のアカウントは架空の決済ネットワークCOM.EXAMPLE.PAYで、AlipayでもWeChatでもないため、開くボタンや支払いボタンはありません。</p>
+      <p class="en-text" lang="en">支付码 · SAMPLE CAFE (Payment code), 示例咖啡馆, 东京 · 日本 (Tokyo, Japan), 480 JPY, green CRC 校验通过 (CRC valid) and 动态码（一次性） (dynamic code) badges, and the note 仅解析展示，不会发起支付 (display only, no payment is made). The merchant account uses a fictional network, COM.EXAMPLE.PAY, not Alipay or WeChat, so there is no open or pay button.</p>
+      <p class="file"><a href="emvco-qr.png" download>emvco-qr.png</a></p>
+    </article>
+
+    <article class="code" id="invoice">
+      <p class="num">06 · QR</p>
+      <h3>发票二维码 <span class="en"><span lang="ja">中国の発票（領収書）のQRコード</span> / <span lang="en">China e-invoice QR</span></span></h3>
+      <div class="img"><img src="invoice-qr.png" width="516" height="516" alt="QR 码：虚构的增值税电子普通发票 / QR code: fictional VAT e-invoice"></div>
+      <p class="see">应看到 / 表示される内容 / You should see</p>
+      <p>“发票 · 00000042”：增值税电子普通发票（种类代码 10），金额 ¥128.00，发票代码 012345678901，开票日期 2026-12-20，校验码（查验常用后 6 位 567890）。只在本机展示，不联网查验。</p>
+      <p class="ja-text" lang="ja">「発票（中国） · 00000042」：増値税電子普通発票（種類コード10）、金額¥128.00、発票コード012345678901、発行日2026-12-20、検証コード（照合でよく使う末尾6桁は567890）。このデバイス上で表示するだけで、オンラインでの照合はしません。</p>
+      <p class="en-text" lang="en">发票 · 00000042 (Invoice): VAT electronic ordinary invoice (type code 10), amount ¥128.00, invoice code 012345678901, issue date 2026-12-20, and a check code (last 6 digits 567890). Shown on the device only; nothing is verified online.</p>
+      <p class="file"><a href="invoice-qr.png" download>invoice-qr.png</a></p>
+    </article>
+
+    <article class="code" id="boarding-aztec">
+      <p class="num">07 · Aztec</p>
+      <h3>登机牌（单段）<span class="en"><span lang="ja">搭乗券（1区間）</span> / <span lang="en">Boarding pass, 1 leg</span></span></h3>
+      <div class="img"><img src="bcbp-1leg-aztec.png" width="530" height="530" alt="Aztec 码：单段登机牌 UA881 ORD 到 NRT / Aztec code: 1-leg boarding pass UA881 ORD to NRT"></div>
+      <p class="see">应看到 / 表示される内容 / You should see</p>
+      <p>“登机牌”页：UA881 ORD → NRT · 1月7日，舱位 F（头等舱），座位 2K，旅客 SAMPLE/PASSENGER，订座记录编号 XYZ789。页面显示全部字段，包括票号和常旅客号。</p>
+      <p class="ja-text" lang="ja">「搭乗券」画面：UA881 ORD → NRT · 1月7日、予約クラスF（ファーストクラス）、座席2K、搭乗者SAMPLE/PASSENGER、予約番号XYZ789。航空券番号やマイレージ番号を含め、すべての項目が表示されます。</p>
+      <p class="en-text" lang="en">The 登机牌 (Boarding pass) page: UA881 ORD → NRT, 7 January, cabin F (First), seat 2K, passenger SAMPLE/PASSENGER, booking reference XYZ789. The page shows every field, including the ticket number and frequent-flyer number.</p>
+      <p class="file"><a href="bcbp-1leg-aztec.png" download>bcbp-1leg-aztec.png</a></p>
+    </article>
+
+    <article class="code wide" id="boarding-pdf417">
+      <p class="num">08 · PDF417</p>
+      <h3>登机牌（两段）<span class="en"><span lang="ja">搭乗券（2区間）</span> / <span lang="en">Boarding pass, 2 legs</span></span></h3>
+      <div class="img"><img src="bcbp-2leg-pdf417.png" width="726" height="285" alt="PDF417 码：两段登机牌 YUL 经 FRA 到 GVA / PDF417 code: 2-leg boarding pass YUL via FRA to GVA"></div>
+      <p class="see">应看到 / 表示される内容 / You should see</p>
+      <p>“YUL → FRA → GVA · 2 段”：AC834 YUL → FRA（座位 1A）和 LH3664 FRA → GVA（座位 12C），旅客 TEST/PASSENGER，订座记录编号 ABC123 / DEF456。这是 IATA 规范里的完整样例（只换了姓名），含条件字段、航司自用数据和安全数据。</p>
+      <p class="ja-text" lang="ja">「YUL → FRA → GVA · 2区間」：AC834 YUL → FRA（座席1A）とLH3664 FRA → GVA（座席12C）、搭乗者TEST/PASSENGER、予約番号ABC123 / DEF456。IATAの規格書にある完全な例（氏名だけ変更）で、条件付きフィールド、航空会社使用データ、セキュリティデータを含みます。</p>
+      <p class="en-text" lang="en">YUL → FRA → GVA · 2 段 (2 legs): AC834 YUL → FRA (seat 1A) and LH3664 FRA → GVA (seat 12C), passenger TEST/PASSENGER, booking references ABC123 / DEF456. This is the full example from the IATA specification, with only the name changed, including conditional fields, airline-use data and security data.</p>
+      <p class="file"><a href="bcbp-2leg-pdf417.png" download>bcbp-2leg-pdf417.png</a></p>
+    </article>
+
+  </div>
+
+  <p class="note">这些码由单独的开发工具生成；Omni Barcode 本身只识别、不生成条码。Omni Barcode 与 IATA、任何航空公司和支付网络均无关联，样例里的航司代码和航班号只用来演示格式。</p>
+  <p class="note" lang="ja">これらのコードは別の開発用ツールで作成したものです。Omni Barcode自体は読み取り専用で、バーコードを作成することはできません。Omni Barcodeは、IATA、いずれの航空会社、決済ネットワークとも関係ありません。サンプルの航空会社コードと便名は、形式を示すためだけのものです。</p>
+  <p class="note" lang="en">These codes were made with a separate developer tool; Omni Barcode itself only reads codes and never creates them. Omni Barcode is not affiliated with IATA, any airline or any payment network. Airline codes and flight numbers in the samples only illustrate the format.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Omni Barcode · <a href="../support/">帮助与反馈 / ヘルプとフィードバック / Help &amp; Feedback</a> · <a href="../privacy/">隐私政策 / プライバシーポリシー / Privacy Policy</a></p>
+  </div>
+</footer>
+</body>
+</html>

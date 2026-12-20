@@ -1,42 +1,50 @@
-name: 问题反馈 / Problem
-description: 识别不出、显示不对、闪退等问题 / Something doesn't work as expected
+name: 问题反馈 / 不具合の報告 / Problem
+description: 识别不出、显示不对、闪退等问题 / 読み取れない、表示がおかしい、アプリが終了するなど / Something doesn't work as expected
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Issue 是公开的。**请不要贴出带真实姓名、订座记录编号（PNR）、票号或常旅客号的登机牌**：先在 App 里打开脱敏模式再截图，或只描述问题。
-        Issues are public. **Do not post boarding passes that show a real name, booking reference (PNR), ticket number or frequent-flyer number.** Turn on masking first, or just describe the problem.
+        Issue 是公开的。**请不要贴出带真实姓名、订座记录编号（PNR）、票号或常旅客号的登机牌，也不要贴登机牌结果页的截图**（页面显示完整数据，顶部的码图也能被扫出全部信息）；只用文字描述问题即可。
+        Issueは公開されます。**実名、予約番号（PNR）、航空券番号、マイレージ番号が入った搭乗券や、搭乗券の結果画面のスクリーンショットは投稿しないでください**（画面にはすべてのデータが表示され、上部のコード画像をスキャンするとすべての情報を読み取れます）。問題は文章だけで説明してください。
+        Issues are public. **Do not post boarding passes that show a real name, booking reference (PNR), ticket number or frequent-flyer number, or screenshots of a boarding-pass result page** (the page shows the complete data, and the code image at the top can be scanned to read everything). Just describe the problem in words.
   - type: textarea
     id: what
     attributes:
-      label: 发生了什么 / What happened
-      description: 你做了什么、期望看到什么、实际看到什么。可以附截图。 / What you did, what you expected and what you saw. Screenshots welcome.
+      label: 发生了什么 / 発生したこと / What happened
+      description: 你做了什么、期望看到什么、实际看到什么。可以附截图（先确认没有个人信息）。 / 行った操作、期待した結果、実際の結果。スクリーンショットも歓迎です（個人情報が写っていないか先に確認してください）。 / What you did, what you expected and what you saw. Screenshots welcome (check first that they contain no personal information).
     validations:
       required: true
   - type: input
     id: device
     attributes:
-      label: iPhone 机型和 iOS 版本 / iPhone model and iOS version
+      label: iPhone 机型和 iOS 版本 / iPhoneの機種とiOSのバージョン / iPhone model and iOS version
       placeholder: iPhone 17 Pro · iOS 27.2
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: App 版本 / App version
-      description: 设置 > 关于 > 版本 / Settings > About > Version
+      label: App 版本 / アプリのバージョン / App version
+      description: 设置 > 关于 > 版本 / 「設定」>「情報」>「バージョン」 / Settings > About > Version
       placeholder: 1.0.0 (1)
     validations:
       required: true
   - type: dropdown
+    id: language
+    attributes:
+      label: 界面语言 / 表示言語 / Interface language
+      options:
+        - 简体中文
+        - 日本語
+  - type: dropdown
     id: source
     attributes:
-      label: 从哪里识别 / Where the code came from
+      label: 从哪里识别 / 読み取り方法 / Where the code came from
       options:
-        - 相机 / Camera
-        - 相册或文件导入 / Photos or Files import
-        - 分享扩展 / Share extension
-        - 控制中心扫完即开 / Control Center scan and open
-        - 快捷指令 / Shortcuts
-        - 其他 / Other
+        - 相机 / カメラ / Camera
+        - 相册或文件导入 / 写真・ファイルから読み込み / Photos or Files import
+        - 分享扩展 / 共有シート / Share extension
+        - 控制中心扫完即开 / コントロールセンターの「スキャン後すぐ開く」 / Control Center scan and open
+        - 快捷指令 / ショートカット / Shortcuts
+        - 其他 / その他 / Other

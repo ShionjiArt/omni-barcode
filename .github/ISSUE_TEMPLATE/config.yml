@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: 隐私政策 / Privacy Policy
+  - name: 隐私政策 / プライバシーポリシー / Privacy Policy
     url: https://shionjiart.github.io/omni-barcode/privacy/
-    about: Omni Barcode 不收集任何数据。 / Omni Barcode collects no data.
+    about: Omni Barcode 不收集任何数据。 / Omni Barcodeはデータを一切収集しません。 / Omni Barcode collects no data.
+  - name: 帮助与常见问题 / ヘルプとよくある質問 / Help & FAQ
+    url: https://shionjiart.github.io/omni-barcode/support/
+    about: 试用与购买、快捷指令、分享扩展等常见问题。 / トライアルと購入、ショートカット、共有シートなどのよくある質問。 / FAQ on the trial and purchase, Shortcuts, the share extension and more.
